@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2048 - 미니게임 아케이드</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <main class="container">
+    <a href="../index.html" class="back-link">&larr; 메인으로 돌아가기</a>
+
+    <div class="game-header">
+      <h1>2048</h1>
+      <div class="score-board">
+        <div class="score-box">
+          <div class="label">SCORE</div>
+          <div class="value" id="score">0</div>
+        </div>
+        <div class="score-box">
+          <div class="label">BEST</div>
+          <div class="value" id="best">0</div>
+        </div>
+      </div>
+      <button class="btn btn-primary" id="new-game">NEW GAME</button>
+    </div>
+
+    <div id="grid" class="grid-2048"></div>
+  </main>
+
+  <!-- Game Over Overlay -->
+  <div class="game-over-overlay" id="game-over-overlay">
+    <div class="game-over-box">
+      <h2>GAME OVER</h2>
+      <div class="final-score" id="final-score">0</div>
+      <button class="btn btn-primary" id="retry-btn">다시 하기</button>
+    </div>
+  </div>
+
+  <script src="../js/common.js"></script>
+  <script src="../js/game-2048.js"></script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>미니게임 아케이드</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <h1>MINI ARCADE</h1>
+    <p>가볍게 즐기는 미니게임 모음</p>
+  </header>
+
+  <main class="container">
+    <!-- Game Cards -->
+    <section class="game-grid">
+      <div class="game-card">
+        <div class="game-icon">🔢</div>
+        <h3>2048</h3>
+        <p>같은 숫자 타일을 합쳐 2048을 만들어 보세요!</p>
+        <div class="best-score" id="best-2048">BEST: 0</div>
+        <a href="games/2048.html" class="btn btn-primary">PLAY</a>
+      </div>
+
+      <div class="game-card">
+        <div class="game-icon">🃏</div>
+        <h3>MEMORY</h3>
+        <p>카드를 뒤집어 같은 그림을 찾아 짝을 맞추세요!</p>
+        <div class="best-score" id="best-memory">BEST: -</div>
+        <a href="games/memory.html" class="btn btn-primary">PLAY</a>
+      </div>
+
+      <div class="game-card">
+        <div class="game-icon">🐍</div>
+        <h3>SNAKE</h3>
+        <p>뱀을 조종해 먹이를 먹고 점수를 올리세요!</p>
+        <div class="best-score" id="best-snake">BEST: 0</div>
+        <a href="games/snake.html" class="btn btn-primary">PLAY</a>
+      </div>
+    </section>
+
+    <!-- Ranking Board -->
+    <section class="ranking-section">
+      <h2>RANKING</h2>
+      <div class="ranking-grid">
+        <div class="ranking-card">
+          <h3>🔢 2048</h3>
+          <ul class="ranking-list" id="ranking-2048"></ul>
+        </div>
+        <div class="ranking-card">
+          <h3>🃏 MEMORY</h3>
+          <ul class="ranking-list" id="ranking-memory"></ul>
+        </div>
+        <div class="ranking-card">
+          <h3>🐍 SNAKE</h3>
+          <ul class="ranking-list" id="ranking-snake"></ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Mini Arcade &copy; 2026</p>
+  </footer>
+
+  <script src="js/common.js"></script>
+  <script>
+    // 최고 기록 표시
+    const best2048 = ScoreManager.loadBest('2048');
+    document.getElementById('best-2048').textContent = `BEST: ${best2048.toLocaleString()}`;
+
+    const bestMemory = ScoreManager.getBest('memory');
+    document.getElementById('best-memory').textContent = bestMemory
+      ? `BEST: ${bestMemory}회`
+      : 'BEST: -';
+
+    const bestSnake = ScoreManager.loadBest('snake');
+    document.getElementById('best-snake').textContent = `BEST: ${bestSnake.toLocaleString()}`;
+
+    // 랭킹 보드 렌더링
+    renderRanking('ranking-2048', '2048', '점');
+    renderRanking('ranking-memory', 'memory', '회');
+    renderRanking('ranking-snake', 'snake', '점');
+  </script>
+</body>
+</html>

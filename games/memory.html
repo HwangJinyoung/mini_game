@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MEMORY - 미니게임 아케이드</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <main class="container">
+    <a href="../index.html" class="back-link">&larr; 메인으로 돌아가기</a>
+
+    <div class="game-header">
+      <h1>MEMORY</h1>
+    </div>
+
+    <!-- Info Bar -->
+    <div class="memory-info">
+      <div class="info-item">시도: <span id="attempts">0</span></div>
+      <div class="info-item">시간: <span id="timer">00:00</span></div>
+    </div>
+
+    <!-- Difficulty Buttons -->
+    <div class="memory-controls">
+      <button class="difficulty-btn active" data-difficulty="easy">쉬움 (4x4)</button>
+      <button class="difficulty-btn" data-difficulty="normal">보통 (4x6)</button>
+      <button class="difficulty-btn" data-difficulty="hard">어려움 (6x6)</button>
+    </div>
+
+    <!-- Card Grid -->
+    <div id="memory-grid" class="memory-grid cols-4"></div>
+  </main>
+
+  <!-- Completion Overlay -->
+  <div class="completion-overlay" id="completion-overlay">
+    <div class="completion-box">
+      <h2>CLEAR!</h2>
+      <div class="stats" id="completion-stats"></div>
+      <button class="btn btn-primary" id="replay-btn">다시 하기</button>
+    </div>
+  </div>
+
+  <script src="../js/common.js"></script>
+  <script src="../js/game-memory.js"></script>
+</body>
+</html>
