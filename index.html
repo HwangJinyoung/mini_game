@@ -39,6 +39,14 @@
         <div class="best-score" id="best-snake">BEST: 0</div>
         <a href="games/snake.html" class="btn btn-primary">PLAY</a>
       </div>
+
+      <div class="game-card">
+        <div class="game-icon">🧱</div>
+        <h3>TETRIS</h3>
+        <p>블록을 회전하고 쌓아 줄을 완성하세요!</p>
+        <div class="best-score" id="best-tetris">BEST: 0</div>
+        <a href="games/tetris.html" class="btn btn-primary">PLAY</a>
+      </div>
     </section>
 
     <!-- Ranking Board -->
@@ -56,6 +64,10 @@
         <div class="ranking-card">
           <h3>🐍 SNAKE</h3>
           <ul class="ranking-list" id="ranking-snake"></ul>
+        </div>
+        <div class="ranking-card">
+          <h3>🧱 TETRIS</h3>
+          <ul class="ranking-list" id="ranking-tetris"></ul>
         </div>
       </div>
     </section>
@@ -79,10 +91,14 @@
     const bestSnake = ScoreManager.loadBest('snake');
     document.getElementById('best-snake').textContent = `BEST: ${bestSnake.toLocaleString()}`;
 
+    const bestTetris = ScoreManager.loadBest('tetris');
+    document.getElementById('best-tetris').textContent = `BEST: ${bestTetris.toLocaleString()}`;
+
     // 랭킹 보드 렌더링
     renderRanking('ranking-2048', '2048', '점');
     renderRanking('ranking-memory', 'memory', '회');
     renderRanking('ranking-snake', 'snake', '점');
+    renderRanking('ranking-tetris', 'tetris', '점');
   </script>
 </body>
 </html>
